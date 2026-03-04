@@ -1,24 +1,42 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Arvo_400Regular, Arvo_700Bold } from '@expo-google-fonts/arvo';
+import { Lato_400Regular, Lato_700Bold, useFonts } from '@expo-google-fonts/lato';
+import { Stack } from "expo-router";
+import { StatusBar } from "react-native";
+import "./globals.css";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+
+  const [loaded, error] = useFonts({
+    LatoRegular: Lato_400Regular,
+    LatoBold: Lato_700Bold,
+    ArvoRegular: Arvo_400Regular,
+    ArvoBold: Arvo_700Bold
+  })
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <>
+      <StatusBar hidden={false}/>
+    
+      <Stack >
+        
+        <Stack.Screen 
+          name="(tabs)"
+          options={{headerShown: false}}
+        />
+        <Stack.Screen 
+          name="signin"
+          options={{headerShown: false}}
+        />
+        <Stack.Screen 
+          name="welcome"
+          options={{headerShown: false}}
+        />
+        <Stack.Screen 
+          name="signup"
+          options={{headerShown: false}}
+        />
+
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </>
   );
 }
